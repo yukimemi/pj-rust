@@ -25,6 +25,11 @@ jobs:
     steps:
       - uses: actions/checkout@{{ vars.actions.checkout }}
       - uses: dtolnay/rust-toolchain@stable
+      # Opt-in repo-owned build dependency hook (shared contract with pj-rust-gui).
+      # Presence of `.github/actions/setup-build-deps/action.yml` opts in; when
+      # absent, `hashFiles` is empty and the step is skipped.
+      - if: {% raw %}${{ hashFiles('.github/actions/setup-build-deps/action.yml') != '' }}{% endraw %}
+        uses: ./.github/actions/setup-build-deps
       - uses: Swatinem/rust-cache@{{ vars.actions.swatinem_rust_cache }}
         with:
           # Skip cache save on PR runs — the Post step's tar.exe is
@@ -65,6 +70,8 @@ jobs:
     steps:
       - uses: actions/checkout@{{ vars.actions.checkout }}
       - uses: dtolnay/rust-toolchain@stable
+      - if: {% raw %}${{ hashFiles('.github/actions/setup-build-deps/action.yml') != '' }}{% endraw %}
+        uses: ./.github/actions/setup-build-deps
       - uses: Swatinem/rust-cache@{{ vars.actions.swatinem_rust_cache }}
         with:
           save-if: {% raw %}${{ github.ref == 'refs/heads/main' }}{% endraw %}
@@ -95,6 +102,8 @@ jobs:
     steps:
       - uses: actions/checkout@{{ vars.actions.checkout }}
       - uses: dtolnay/rust-toolchain@stable
+      - if: {% raw %}${{ hashFiles('.github/actions/setup-build-deps/action.yml') != '' }}{% endraw %}
+        uses: ./.github/actions/setup-build-deps
       - uses: Swatinem/rust-cache@{{ vars.actions.swatinem_rust_cache }}
         with:
           shared-key: windows-unit
@@ -125,6 +134,8 @@ jobs:
     steps:
       - uses: actions/checkout@{{ vars.actions.checkout }}
       - uses: dtolnay/rust-toolchain@stable
+      - if: {% raw %}${{ hashFiles('.github/actions/setup-build-deps/action.yml') != '' }}{% endraw %}
+        uses: ./.github/actions/setup-build-deps
       - uses: Swatinem/rust-cache@{{ vars.actions.swatinem_rust_cache }}
         with:
           shared-key: windows-shard
@@ -169,6 +180,8 @@ jobs:
     steps:
       - uses: actions/checkout@{{ vars.actions.checkout }}
       - uses: dtolnay/rust-toolchain@stable
+      - if: {% raw %}${{ hashFiles('.github/actions/setup-build-deps/action.yml') != '' }}{% endraw %}
+        uses: ./.github/actions/setup-build-deps
       - uses: Swatinem/rust-cache@{{ vars.actions.swatinem_rust_cache }}
         with:
           save-if: {% raw %}${{ github.ref == 'refs/heads/main' }}{% endraw %}
@@ -229,6 +242,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy
+      - if: {% raw %}${{ hashFiles('.github/actions/setup-build-deps/action.yml') != '' }}{% endraw %}
+        uses: ./.github/actions/setup-build-deps
       - uses: Swatinem/rust-cache@{{ vars.actions.swatinem_rust_cache }}
         with:
           save-if: {% raw %}${{ github.ref == 'refs/heads/main' }}{% endraw %}
@@ -247,6 +262,8 @@ jobs:
     steps:
       - uses: actions/checkout@{{ vars.actions.checkout }}
       - uses: dtolnay/rust-toolchain@stable
+      - if: {% raw %}${{ hashFiles('.github/actions/setup-build-deps/action.yml') != '' }}{% endraw %}
+        uses: ./.github/actions/setup-build-deps
       - uses: Swatinem/rust-cache@{{ vars.actions.swatinem_rust_cache }}
         with:
           save-if: {% raw %}${{ github.ref == 'refs/heads/main' }}{% endraw %}
@@ -270,6 +287,8 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: llvm-tools-preview
+      - if: {% raw %}${{ hashFiles('.github/actions/setup-build-deps/action.yml') != '' }}{% endraw %}
+        uses: ./.github/actions/setup-build-deps
       - uses: Swatinem/rust-cache@{{ vars.actions.swatinem_rust_cache }}
         with:
           save-if: {% raw %}${{ github.ref == 'refs/heads/main' }}{% endraw %}

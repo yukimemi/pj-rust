@@ -33,6 +33,19 @@ its own CI split. Do not overwrite its workflow using `kata apply`.
 Adopt the local runner and synchronize its hand-maintained CI split
 together in a separate change.
 
+## Opt in to build dependency setup
+
+Commit a composite action at `.github/actions/setup-build-deps/action.yml`
+(use the exact `.yml` path), as in
+[`pj-rust-gui`](https://github.com/yukimemi/pj-rust-gui). Put per-OS package
+installation and environment setup in that action, not in the workflow.
+
+CI runs it after checkout and Rust toolchain setup, before the cache step
+and Cargo, in `check`, `test` (all runner modes and shards), `clippy`,
+`lockfile`, and `coverage`. It does not run in `fmt`, `editorconfig`, or
+the `test-windows` aggregate job. Without the file, CI skips the step;
+no variables or settings are required.
+
 ## Composition
 
 Listed inside [`pj-presets:rust-cli`](https://github.com/yukimemi/pj-presets)

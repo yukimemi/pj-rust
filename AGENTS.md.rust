@@ -79,8 +79,8 @@ it up.
 ### CI workflow
 
 `.github/workflows/ci.yml` is also kata-managed. The source lives
-in `yukimemi/pj-rust/.github/workflows/ci.yml.template` (the
-`.template` suffix keeps GitHub Actions from running the source
+in `yukimemi/pj-rust/.github/workflows/ci.yml.tera` (the
+`.tera` suffix keeps GitHub Actions from running the source
 itself in pj-rust); each Rust project receives the rendered
 `ci.yml` via `kata apply`. Action versions are bumped centrally
 by Renovate at `yukimemi/pj-rust` and propagate down on the next

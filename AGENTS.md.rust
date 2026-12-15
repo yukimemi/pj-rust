@@ -89,20 +89,12 @@ apply, so don't bump them locally — Renovate is configured
 `.github/workflows/ci.yml` and `.github/workflows/release.yml`
 in each PJ to avoid the bump→clobber loop.
 
-If a repository needs OS-specific build dependencies in CI (native
-libraries, assemblers, codegen tools, etc.), opt in by adding a
-repository-owned composite action at
-`.github/actions/setup-build-deps/action.yml` (exact `.yml` extension;
-shared contract with `pj-rust-gui`). The rendered `ci.yml` invokes
-`./.github/actions/setup-build-deps` only when
-`hashFiles('.github/actions/setup-build-deps/action.yml') != ''` is true,
-right after checkout and Rust toolchain setup and before
-`Swatinem/rust-cache` and Cargo commands in `check`, all `test` jobs (both
-default and `nextest-unit` runner/shard jobs), `clippy`, `lockfile`, and
-`coverage` (never in `fmt`, `editorconfig`, or the `test-windows` aggregate
-job). Presence alone opts in; absence requires no variables or workflow
-edits. Keep per-OS package logic in the consumer action rather than editing
-`.github/workflows/ci.yml` in place.
+To install OS-specific build dependencies in CI, commit a composite action
+at `.github/actions/setup-build-deps/action.yml` (exact `.yml` path).
+Keep per-OS setup in that action, not in the kata-managed workflow.
+Jobs that compile, check, or test with Cargo run it after checkout and
+toolchain setup, before Cargo runs. Without the file, CI skips the step;
+no extra configuration is needed.
 
 ### Releasing: version bump PR + auto-tag
 

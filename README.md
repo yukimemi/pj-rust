@@ -35,20 +35,16 @@ together in a separate change.
 
 ## Opt in to build dependency setup
 
-Repositories that need native or OS-specific build dependencies in CI can
-add a local composite action at `.github/actions/setup-build-deps/action.yml`
-(shared contract with `pj-rust-gui`). The filename must be `action.yml`
-(not `action.yaml`).
+Commit a composite action at `.github/actions/setup-build-deps/action.yml`
+(use the exact `.yml` path), as in
+[`pj-rust-gui`](https://github.com/yukimemi/pj-rust-gui). Put per-OS package
+installation and environment setup in that action, not in the workflow.
 
-When that file is present, `ci.yml` runs `./.github/actions/setup-build-deps`
-after checkout and Rust toolchain setup (and before `Swatinem/rust-cache`
-and Cargo commands) in `check`, `test` (including all `nextest-unit` runner
-and shard jobs), `clippy`, `lockfile`, and `coverage`. `fmt`, `editorconfig`,
-and the `test-windows` aggregate job do not run it. When the file is absent,
-the step is skipped via
-`hashFiles('.github/actions/setup-build-deps/action.yml') != ''` with no
-extra variables or settings required. The consumer action owns all per-OS
-package installation and environment setup.
+CI runs it after checkout and Rust toolchain setup, before the cache step
+and Cargo, in `check`, `test` (all runner modes and shards), `clippy`,
+`lockfile`, and `coverage`. It does not run in `fmt`, `editorconfig`, or
+the `test-windows` aggregate job. Without the file, CI skips the step;
+no variables or settings are required.
 
 ## Composition
 

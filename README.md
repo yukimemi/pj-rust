@@ -33,6 +33,23 @@ its own CI split. Do not overwrite its workflow using `kata apply`.
 Adopt the local runner and synchronize its hand-maintained CI split
 together in a separate change.
 
+## Opt in to build dependency setup
+
+Repositories that need native or OS-specific build dependencies in CI can
+add a local composite action at `.github/actions/setup-build-deps/action.yml`
+(shared contract with `pj-rust-gui`). The filename must be `action.yml`
+(not `action.yaml`).
+
+When that file is present, `ci.yml` runs `./.github/actions/setup-build-deps`
+after checkout and Rust toolchain setup (and before `Swatinem/rust-cache`
+and Cargo commands) in `check`, `test` (including all `nextest-unit` runner
+and shard jobs), `clippy`, `lockfile`, and `coverage`. `fmt`, `editorconfig`,
+and the `test-windows` aggregate job do not run it. When the file is absent,
+the step is skipped via
+`hashFiles('.github/actions/setup-build-deps/action.yml') != ''` with no
+extra variables or settings required. The consumer action owns all per-OS
+package installation and environment setup.
+
 ## Composition
 
 Listed inside [`pj-presets:rust-cli`](https://github.com/yukimemi/pj-presets)
